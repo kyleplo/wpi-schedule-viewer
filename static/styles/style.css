@@ -178,6 +178,9 @@ dialog{
     border-radius: 2rem;
     input{
         field-sizing:content;
+        max-width: 500px;
+        user-select: all;
+        -webkit-user-select: all;
     }
     button{
         padding-top: 0.4em;

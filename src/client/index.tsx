@@ -35,7 +35,10 @@ function App() {
     function loadIndex(): void {
         setPage(Page.Index)
         history.pushState({}, "", "/")
-        if (sharedUser) setSharedUser(null)
+        if (sharedUser) {
+            setSharedUser(null);
+            setSections([]);
+        }
     }
 
     // This function can be passed down to components and set as an onclick
@@ -69,6 +72,7 @@ function App() {
         else {
             setPage(Page.Index)
             setSharedUser(null)
+            setSections([]);
         }
 
     }

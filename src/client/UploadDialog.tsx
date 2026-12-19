@@ -62,7 +62,7 @@ export function UploadDialog(props: {
                         </label>
                         {errorMsg && <p class='error'> {errorMsg}</p>}
                     </div>
-                    <button class="close-button" onClick={closeDialog}>X</button>
+                    <button class="close-button" onClick={closeDialog}>&times;</button>
                 </div>
             </dialog>
 }

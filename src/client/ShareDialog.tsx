@@ -38,7 +38,7 @@ export function ShareDialog(props : {user:string, term: Term, year: number}){
                     <div>
                         <p>Want to share your schedule with other users? Copy or share this link.</p>
                     </div>
-                    <button class="close-button" onClick={closeDialog}>X</button>
+                    <button class="close-button" onClick={closeDialog}>&times;</button>
                     </div>
                 <input type='text' name="copyLink" readonly value={link}/> 
                 {isCopied ? <button class='copied' onClick={copyLink}>Copied</button>
