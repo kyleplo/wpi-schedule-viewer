@@ -8,7 +8,7 @@ import { fetchCourseData } from "./fetchCourseData.js";
 import cookieSession from 'cookie-session';
 import { authRoutes } from "./auth.js";
 import { CourseDBStatus } from "./models.js";
-import { getAcademicYearAndTerm } from "../shared/util.js";
+import { getAcademicYearAndTerm, isTerm, toTerm } from "../shared/util.js";
 
 const app: express.Express = express()
 
@@ -56,10 +56,22 @@ export default {
       const user = url.pathname.split("/")[2];
 
       const page = await env.ASSETS.fetch(req);
-      const { year, term } = getAcademicYearAndTerm();
+      let { year, term } = getAcademicYearAndTerm();
+      if (url.searchParams.has("term") && isTerm(url.searchParams.get("term") as string)) {
+          term = toTerm(url.searchParams.get("term") as string);
+      }
+      if (url.searchParams) {
+          year = parseFloat(url.searchParams.get("year") as string);
+      }
+      const imageUrl = `${url.origin}/api/courses/${user}/image?year=${year}&term=${term}`
       const pageText = (await page.text()).replace("<meta", `
-    <meta name="og:url" content="${url.href}">
-    <meta name="og:image" content="${url.origin}/api/courses/${user}/image?year=${year}&term=${term}">
+    <meta property="og:url" content="${url.href}">
+    <meta property="og:image" content="${imageUrl}">
+    <meta property="og:image:width" content="900">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image:src" content="${imageUrl}">
     <meta`);
       
       return new Response(pageText, {

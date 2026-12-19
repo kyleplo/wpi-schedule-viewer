@@ -5,7 +5,7 @@ import { Schedule } from "./Schedule.js";
 import { AuthForm } from "./AuthForm.js"
 import * as Types from "../shared/types.js";
 import { Header } from "./Header.js";
-import { filterCourseSections, getAcademicYearAndTerm } from "../shared/util"
+import { filterCourseSections, getAcademicYearAndTerm, isTerm, toTerm } from "../shared/util"
 import { ShareDialog } from "./ShareDialog.jsx";
 import { TermSelect } from "./TermSelect.js"
 import { AcademicYearSelect } from "./AcademicYearSelect.jsx";
@@ -58,6 +58,13 @@ function App() {
         if (pathArray.length === 3 && pathArray[1] == 'user') {
             setPage(Page.Shared)
             setSharedUser(pathArray[2])
+            const params = new URLSearchParams(location.search);
+            if (params.has("term") && isTerm(params.get("term") as string)) {
+                setTerm(toTerm(params.get("term") as string));
+            }
+            if (params.has("year")) {
+                setAcademicYear(parseFloat(params.get("year") as string))
+            }
         }
         else {
             setPage(Page.Index)
@@ -196,7 +203,7 @@ function App() {
                             await exportScheduleImage(filteredSections);
                         }}>Export Image</button>
                         {user && <a class="button" href={`/api/courses/${user}/calendar?year=${academicYear}&term=${term}`} download="schedule.ics">Export for Calendar</a>}
-                        {user && <ShareDialog user={user} />}
+                        {user && <ShareDialog user={user} term={term} year={academicYear} />}
                     </>}
                 </div>
                 <ScheduleList sections={filteredSections} removeCourse={!!user && ((section: Types.CourseSection) => {

@@ -1,8 +1,9 @@
 import { useSignal } from "@preact/signals";
 import { useRef, useState, useEffect } from "preact/hooks";
-export function ShareDialog(props : {user:string}){
+import { Term } from "../shared/types";
+export function ShareDialog(props : {user:string, term: Term, year: number}){
     //get the website name
-    const link = `${window.location.origin}/user/${props.user}`;
+    const link = `${window.location.origin}/user/${props.user}?term=${props.term}&year=${props.year}`;
     const dialogRef = useRef<HTMLDialogElement>(null);
     const timerId = useSignal<number |undefined | null>(null)
     const [isCopied, setCopied] = useState(false)
