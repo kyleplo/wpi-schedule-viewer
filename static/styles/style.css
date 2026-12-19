@@ -19,6 +19,7 @@ html {
 body{
     margin:0;
     padding:0;
+    background-color: var(--wpi-gray);
 }
 
 /* HEADINGS */
@@ -139,7 +140,17 @@ header button, header .file-input{
     }
 }
 main{
+    background-color: white;
     padding:1rem;
+    padding-bottom: 2rem;
+}
+
+footer {
+    padding: 0.7rem;
+    background-color: var(--wpi-gray);
+    a {
+        color: inherit;
+    }
 }
 
 /* MAIN PAGE */

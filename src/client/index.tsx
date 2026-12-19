@@ -120,6 +120,10 @@ function App() {
             <main>
                 <AuthForm isLogin={true} onLogin={setUser} loadSignUp={loadSignUp} />
             </main>
+            <footer>
+                <p>WPI Schedule Viewer was developed by Noah Gaskill, Richard Newman, James Ostermiller, and Kyle Plosky. <a href="https://github.com/kyleplo/wpi-schedule-viewer/" target="_blank">Source Code</a></p>
+            </footer>
+            <div class="full-page-loading" hidden={!fullPageLoading} aria-busy="true"></div>
         </>
     }
     else if (!user && page == Page.SignUp) {
@@ -129,6 +133,10 @@ function App() {
             <main>
                 <AuthForm isLogin={false} onLogin={setUser} loadLogin={loadLogin} />
             </main>
+            <footer>
+                <p>WPI Schedule Viewer was developed by Noah Gaskill, Richard Newman, James Ostermiller, and Kyle Plosky. <a href="https://github.com/kyleplo/wpi-schedule-viewer/" target="_blank">Source Code</a></p>
+            </footer>
+            <div class="full-page-loading" hidden={!fullPageLoading} aria-busy="true"></div>
         </>
     }
     else if (page == Page.Shared) {
@@ -146,6 +154,10 @@ function App() {
                     setSections(sections.filter(s => s.code !== section.code || s.section !== section.section || s.academicYearStart !== section.academicYearStart));
                 })} />
             </main>
+            <footer>
+                <p>WPI Schedule Viewer was developed by Noah Gaskill, Richard Newman, James Ostermiller, and Kyle Plosky. <a href="https://github.com/kyleplo/wpi-schedule-viewer/" target="_blank">Source Code</a></p>
+            </footer>
+            <div class="full-page-loading" hidden={!fullPageLoading} aria-busy="true"></div>
         </>
     }
     else {
@@ -190,8 +202,11 @@ function App() {
                 <ScheduleList sections={filteredSections} removeCourse={!!user && ((section: Types.CourseSection) => {
                     setSections(sections.filter(s => s.code !== section.code || s.section !== section.section || s.academicYearStart !== section.academicYearStart));
                 })} />
-                <div class="full-page-loading" hidden={!fullPageLoading} aria-busy="true"></div>
             </main>
+            <footer>
+                <p>WPI Schedule Viewer was developed by Noah Gaskill, Richard Newman, James Ostermiller, and Kyle Plosky. <a href="https://github.com/kyleplo/wpi-schedule-viewer/" target="_blank">Source Code</a></p>
+            </footer>
+            <div class="full-page-loading" hidden={!fullPageLoading} aria-busy="true"></div>
         </>
     }
 }
